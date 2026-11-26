@@ -1,0 +1,8 @@
+node_modules
+_backup_antes_supabase
+prisma
+server
+supabase
+.env
+.env.local
+.claude

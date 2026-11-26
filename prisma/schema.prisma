@@ -1,0 +1,116 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Idea {
+  id                 String   @id @default(cuid())
+  title              String
+  summary            String?
+  problem            String?
+  hypothesis         String?
+  objective          String?
+  expectedResult     String?
+  priority           String   @default("Média")
+  status             String   @default("Rascunho")
+  archived           Boolean  @default(false)
+  convertedProjectId String?
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+}
+
+model Project {
+  id          String   @id @default(cuid())
+  name        String
+  description String?
+  status      String   @default("Planejamento")
+  priority    String   @default("Média")
+  startDate   DateTime?
+  deadline    DateTime?
+  archived    Boolean  @default(false)
+  ideaId      String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  // Project Canvas (um canvas por projeto, então os campos ficam direto na tabela)
+  canvasProblem        String?
+  canvasAudience       String?
+  canvasObjective      String?
+  canvasHypothesis     String?
+  canvasExpectedResult String?
+  canvasScope          String?
+  canvasOutOfScope     String?
+  canvasRisks          String?
+
+  phases     Phase[]
+  tasks      Task[]
+  milestones Milestone[]
+  decisions  Decision[]
+}
+
+model Phase {
+  id          String    @id @default(cuid())
+  projectId   String
+  project     Project   @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  name        String
+  description String?
+  startDate   DateTime?
+  endDate     DateTime?
+  status      String    @default("Não iniciada")
+  order       Int       @default(0)
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  tasks Task[]
+}
+
+model Milestone {
+  id        String   @id @default(cuid())
+  projectId String
+  project   Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  name      String
+  date      DateTime
+  status    String   @default("Pendente")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Task {
+  id          String    @id @default(cuid())
+  projectId   String
+  project     Project   @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  phaseId     String?
+  phase       Phase?    @relation(fields: [phaseId], references: [id], onDelete: SetNull)
+  title       String
+  description String?
+  status      String    @default("Backlog")
+  priority    String    @default("Média")
+  dueDate     DateTime?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  subtasks Subtask[]
+}
+
+model Subtask {
+  id        String  @id @default(cuid())
+  taskId    String
+  task      Task    @relation(fields: [taskId], references: [id], onDelete: Cascade)
+  title     String
+  completed Boolean @default(false)
+}
+
+model Decision {
+  id        String   @id @default(cuid())
+  projectId String
+  project   Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  title     String
+  decision  String
+  reason    String?
+  date      DateTime @default(now())
+  createdAt DateTime @default(now())
+}
