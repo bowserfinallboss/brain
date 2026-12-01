@@ -56,6 +56,7 @@ export interface Phase {
   projectId: string
   name: string
   description: string | null
+  deliverable: string | null
   startDate: string | null
   endDate: string | null
   status: PhaseStatus
@@ -135,5 +136,43 @@ export interface DashboardData {
   openIdeas: number
   completedProjects: number
   overdueTasks: number
-  upcomingMilestones: (Milestone & { projectName: string })[]
+  upcomingDeliveries: UpcomingDelivery[]
 }
+
+export interface UpcomingDelivery {
+  id: string
+  title: string
+  dueDate: string
+  projectId: string
+  projectName: string
+  overdue: boolean
+}
+
+/** Template padrão de fases do roadmap (Product Lifecycle). */
+export const DEFAULT_PHASE_TEMPLATE: { name: string; description: string; deliverable: string }[] = [
+  {
+    name: 'Discovery',
+    description: 'Entender o problema, levantar requisitos, identificar oportunidades e definir objetivos.',
+    deliverable: 'Requisitos e escopo',
+  },
+  {
+    name: 'Planning',
+    description: 'Idealizar a solução, definir prioridades, estimar esforços e organizar as entregas.',
+    deliverable: 'Roadmap e backlog',
+  },
+  {
+    name: 'Delivery',
+    description: 'Desenvolver a solução de forma incremental, acompanhando entregas e impedimentos.',
+    deliverable: 'Incrementos funcionais',
+  },
+  {
+    name: 'Validation',
+    description: 'Homologar as entregas e validar os requisitos e critérios de aceite com os stakeholders.',
+    deliverable: 'Solução homologada',
+  },
+  {
+    name: 'Go-Live',
+    description: 'Disponibilizar a solução em produção, acompanhar sua estabilidade e avaliar resultados.',
+    deliverable: 'Solução em produção',
+  },
+]

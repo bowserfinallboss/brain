@@ -54,24 +54,24 @@ export function Dashboard() {
 
       <section className="flex flex-col gap-3">
         <h2 className="text-sm font-semibold text-slate-700">Próximas entregas</h2>
-        {!isLoading && data?.upcomingMilestones.length === 0 && (
-          <p className="text-sm text-slate-400">Nenhum milestone pendente no momento.</p>
+        {!isLoading && data?.upcomingDeliveries.length === 0 && (
+          <p className="text-sm text-slate-400">Nenhuma tarefa com prazo pendente.</p>
         )}
         <div className="flex flex-col gap-2">
-          {data?.upcomingMilestones.map((m) => (
+          {data?.upcomingDeliveries.map((t) => (
             <Card
-              key={m.id}
+              key={t.id}
               className="flex cursor-pointer items-center justify-between !py-3"
-              onClick={() => navigate(`${PM}/projetos/${m.projectId}/milestones`)}
+              onClick={() => navigate(`${PM}/projetos/${t.projectId}/roadmap`)}
             >
               <div>
-                <p className="text-sm font-medium text-slate-800">{m.name}</p>
-                <p className="text-xs text-slate-500">{m.projectName}</p>
+                <p className="text-sm font-medium text-slate-800">{t.title}</p>
+                <p className="text-xs text-slate-500">{t.projectName}</p>
               </div>
               <div className="flex items-center gap-2">
-                {m.overdue && <Badge tone="red">Atrasado</Badge>}
+                {t.overdue && <Badge tone="red">Atrasado</Badge>}
                 <span className="text-xs text-slate-500">
-                  {format(new Date(m.date), "d 'de' MMM, yyyy", { locale: ptBR })}
+                  {format(new Date(t.dueDate), "d 'de' MMM, yyyy", { locale: ptBR })}
                 </span>
               </div>
             </Card>

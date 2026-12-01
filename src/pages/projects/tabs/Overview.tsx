@@ -29,20 +29,6 @@ export function Overview() {
         </InfoCard>
       </div>
 
-      <Card className="flex items-center justify-between">
-        <div>
-          <p className="text-xs font-medium text-slate-500">Próximo milestone</p>
-          <p className="mt-1 text-sm font-semibold text-slate-800">
-            {project.nextMilestone ? project.nextMilestone.name : 'Nenhum milestone pendente'}
-          </p>
-        </div>
-        {project.nextMilestone && (
-          <span className="text-xs text-slate-500">
-            {format(new Date(project.nextMilestone.date), "d 'de' MMM, yyyy", { locale: ptBR })}
-          </span>
-        )}
-      </Card>
-
       <div>
         <h2 className="mb-3 text-sm font-semibold text-slate-700">Tarefas</h2>
         <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">

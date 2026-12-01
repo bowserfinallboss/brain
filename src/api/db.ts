@@ -191,7 +191,7 @@ export const projectsDb = {
 
 // ---------------------------------------------------------------- Fases
 
-const PHASE_COLS = ['projectId', 'name', 'description', 'startDate', 'endDate', 'status'] as const
+const PHASE_COLS = ['projectId', 'name', 'description', 'deliverable', 'startDate', 'endDate', 'status'] as const
 
 async function phasesWithProgress(phases: Row[]): Promise<Phase[]> {
   if (phases.length === 0) return []
@@ -244,6 +244,23 @@ export const phasesDb = {
   },
   remove: async (id: string) => {
     unwrap(await supabase.from('phases').delete().eq('id', id))
+  },
+  /** Cria várias fases de uma vez (usado pelo template), mantendo a ordem informada. */
+  createMany: async (projectId: string, items: Partial<Phase>[]) => {
+    const last = unwrap<{ order: number }[]>(
+      await supabase
+        .from('phases')
+        .select('order')
+        .eq('projectId', projectId)
+        .order('order', { ascending: false })
+        .limit(1),
+    )
+    const start = (last[0]?.order ?? -1) + 1
+    const rows = items.map((item, i) => ({
+      ...normalizeDates(pick({ ...item, projectId }, PHASE_COLS), ['startDate', 'endDate']),
+      order: start + i,
+    }))
+    unwrap(await supabase.from('phases').insert(rows))
   },
   move: async (id: string, direction: 'up' | 'down') => {
     const phase = unwrap<PhaseRow>(await supabase.from('phases').select('*').eq('id', id).single())
@@ -368,29 +385,35 @@ export const decisionsDb = {
 // ---------------------------------------------------------------- Dashboard
 
 export async function getDashboard(): Promise<DashboardData> {
-  const [projects, ideas, tasks, milestones] = await Promise.all([
-    supabase.from('projects').select('status').eq('archived', false).then(unwrap<{ status: string }[]>),
+  const [projects, ideas, tasks] = await Promise.all([
+    supabase.from('projects').select('id, name, status').eq('archived', false).then(unwrap<{ id: string; name: string; status: string }[]>),
     supabase.from('ideas').select('status').eq('archived', false).then(unwrap<{ status: string }[]>),
-    supabase.from('tasks').select('status, dueDate').then(unwrap<{ status: string; dueDate: string | null }[]>),
     supabase
-      .from('milestones')
-      .select('*, project:projects(name)')
-      .eq('status', 'Pendente')
-      .order('date')
-      .limit(5)
-      .then(unwrap<(MilestoneRow & { project: { name: string } | null })[]>),
+      .from('tasks')
+      .select('id, title, status, dueDate, projectId')
+      .then(unwrap<{ id: string; title: string; status: string; dueDate: string | null; projectId: string }[]>),
   ])
   const now = new Date()
+  const activeIds = new Map(projects.map((p) => [p.id, p.name]))
+
+  const upcomingDeliveries = tasks
+    .filter((t) => t.dueDate && t.status !== 'Concluído' && activeIds.has(t.projectId))
+    .sort((a, b) => new Date(a.dueDate!).getTime() - new Date(b.dueDate!).getTime())
+    .slice(0, 5)
+    .map((t) => ({
+      id: t.id,
+      title: t.title,
+      dueDate: t.dueDate!,
+      projectId: t.projectId,
+      projectName: activeIds.get(t.projectId) ?? '',
+      overdue: isPast(t.dueDate, now),
+    }))
 
   return {
     activeProjects: projects.filter((p) => ['Planejamento', 'Em andamento', 'Pausado'].includes(p.status)).length,
     completedProjects: projects.filter((p) => p.status === 'Concluído').length,
     openIdeas: ideas.filter((i) => !['Convertida em projeto', 'Descartada'].includes(i.status)).length,
     overdueTasks: tasks.filter((t) => isPast(t.dueDate, now) && t.status !== 'Concluído').length,
-    upcomingMilestones: milestones.map(({ project, ...m }) => ({
-      ...m,
-      overdue: isPast(m.date, now),
-      projectName: project?.name ?? '',
-    })) as unknown as DashboardData['upcomingMilestones'],
+    upcomingDeliveries,
   }
 }

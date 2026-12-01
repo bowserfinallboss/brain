@@ -49,3 +49,12 @@ export function useMovePhase() {
     onSuccess: () => invalidateAll(qc),
   })
 }
+
+export function useCreatePhasesFromTemplate() {
+  const qc = useQueryClient()
+  return useMutation({
+    mutationFn: ({ projectId, phases }: { projectId: string; phases: Partial<Phase>[] }) =>
+      phasesDb.createMany(projectId, phases),
+    onSuccess: () => invalidateAll(qc),
+  })
+}

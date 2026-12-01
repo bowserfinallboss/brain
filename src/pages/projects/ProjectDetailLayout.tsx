@@ -11,10 +11,7 @@ const TABS = [
   { to: '', label: 'Visão Geral', end: true },
   { to: 'canvas', label: 'Canvas' },
   { to: 'roadmap', label: 'Roadmap' },
-  { to: 'backlog', label: 'Backlog' },
   { to: 'board', label: 'Board' },
-  { to: 'milestones', label: 'Milestones' },
-  { to: 'decisoes', label: 'Decisões' },
 ]
 
 export function ProjectDetailLayout() {

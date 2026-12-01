@@ -15,7 +15,7 @@ const TOOLS: Tool[] = [
   {
     to: PM,
     title: 'Gerenciador de Projetos',
-    description: 'Ideias, roadmap, backlog, board e milestones dos seus projetos.',
+    description: 'Ideias, roadmap e board dos seus projetos.',
     icon: FolderKanban,
   },
   {

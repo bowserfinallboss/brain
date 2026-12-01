@@ -19,6 +19,7 @@ export function PhaseFormModal({
 }) {
   const [name, setName] = useState(phase?.name ?? '')
   const [description, setDescription] = useState(phase?.description ?? '')
+  const [deliverable, setDeliverable] = useState(phase?.deliverable ?? '')
   const [startDate, setStartDate] = useState(toDateInput(phase?.startDate))
   const [endDate, setEndDate] = useState(toDateInput(phase?.endDate))
   const [status, setStatus] = useState(phase?.status ?? 'Não iniciada')
@@ -30,7 +31,7 @@ export function PhaseFormModal({
   function handleSubmit(e: React.FormEvent) {
     e.preventDefault()
     if (!name.trim()) return
-    const data = { name, description, startDate: startDate || null, endDate: endDate || null, status }
+    const data = { name, description, deliverable, startDate: startDate || null, endDate: endDate || null, status }
     if (phase) {
       update.mutate({ id: phase.id, data }, { onSuccess: onClose })
     } else {
@@ -44,8 +45,11 @@ export function PhaseFormModal({
         <Field label="Nome">
           <Input value={name} onChange={(e) => setName(e.target.value)} autoFocus placeholder="Ex: Discovery" />
         </Field>
-        <Field label="Descrição">
+        <Field label="Atividade">
           <Textarea value={description} onChange={(e) => setDescription(e.target.value)} rows={2} />
+        </Field>
+        <Field label="Entregável">
+          <Input value={deliverable} onChange={(e) => setDeliverable(e.target.value)} placeholder="Ex: Requisitos e escopo" />
         </Field>
         <div className="grid grid-cols-2 gap-4">
           <Field label="Data inicial">

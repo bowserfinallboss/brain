@@ -3,11 +3,8 @@ import { AppLayout } from './components/AppLayout'
 import { Archived } from './pages/Archived'
 import { Dashboard } from './pages/Dashboard'
 import { IdeasPage } from './pages/ideas/IdeasPage'
-import { Backlog } from './pages/projects/tabs/Backlog'
 import { Board } from './pages/projects/tabs/Board'
 import { Canvas } from './pages/projects/tabs/Canvas'
-import { Decisions } from './pages/projects/tabs/Decisions'
-import { Milestones } from './pages/projects/tabs/Milestones'
 import { Overview } from './pages/projects/tabs/Overview'
 import { Roadmap } from './pages/projects/tabs/Roadmap'
 import { ProjectDetailLayout } from './pages/projects/ProjectDetailLayout'
@@ -36,10 +33,11 @@ function App() {
             <Route index element={<Overview />} />
             <Route path="canvas" element={<Canvas />} />
             <Route path="roadmap" element={<Roadmap />} />
-            <Route path="backlog" element={<Backlog />} />
             <Route path="board" element={<Board />} />
-            <Route path="milestones" element={<Milestones />} />
-            <Route path="decisoes" element={<Decisions />} />
+            {/* abas antigas: redirecionam para o roadmap */}
+            <Route path="backlog" element={<Navigate to="../roadmap" replace />} />
+            <Route path="milestones" element={<Navigate to="../roadmap" replace />} />
+            <Route path="decisoes" element={<Navigate to="../roadmap" replace />} />
           </Route>
           <Route path="arquivados" element={<Archived />} />
         </Route>
