@@ -2,3 +2,5 @@
 export const PM = '/gerenciador'
 
 export const DEMANDAS = '/demandas'
+
+export const ROTINA = '/rotina'

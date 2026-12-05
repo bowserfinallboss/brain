@@ -176,3 +176,34 @@ export const DEFAULT_PHASE_TEMPLATE: { name: string; description: string; delive
     deliverable: 'Solução em produção',
   },
 ]
+
+// ---------------------------------------------------------------- Rotina
+
+export const CATEGORY_COLORS = ['slate', 'blue', 'emerald', 'amber', 'rose', 'violet'] as const
+export type CategoryColor = (typeof CATEGORY_COLORS)[number]
+
+export interface RoutineCategory {
+  id: string
+  name: string
+  color: CategoryColor
+  order: number
+  createdAt: string
+}
+
+export interface ChecklistItem {
+  id: string
+  checklistId: string
+  title: string
+  completed: boolean
+  order: number
+  createdAt: string
+}
+
+export interface Checklist {
+  id: string
+  categoryId: string
+  title: string
+  order: number
+  createdAt: string
+  items: ChecklistItem[]
+}

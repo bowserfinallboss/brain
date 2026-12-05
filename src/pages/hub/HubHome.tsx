@@ -1,7 +1,7 @@
-import { ClipboardList, FolderKanban, LogOut, type LucideIcon } from 'lucide-react'
+import { ClipboardList, FolderKanban, ListChecks, LogOut, type LucideIcon } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { useAuth } from '../../auth/AuthProvider'
-import { DEMANDAS, PM } from '../../routes'
+import { DEMANDAS, PM, ROTINA } from '../../routes'
 
 type Tool = {
   to: string
@@ -17,6 +17,12 @@ const TOOLS: Tool[] = [
     title: 'Gerenciador de Projetos',
     description: 'Ideias, roadmap e board dos seus projetos.',
     icon: FolderKanban,
+  },
+  {
+    to: ROTINA,
+    title: 'Rotina',
+    description: 'Tarefas e checklists organizados por categoria.',
+    icon: ListChecks,
   },
   {
     to: DEMANDAS,
@@ -41,13 +47,13 @@ export function HubHome() {
           <LogOut size={14} /> Sair
         </button>
       </div>
-      <div className="w-full max-w-2xl">
+      <div className="w-full max-w-4xl">
         <div className="mb-10 text-center">
           <h1 className="text-2xl font-semibold tracking-tight text-slate-900">BRAIN</h1>
           <p className="mt-2 text-sm text-slate-500">Escolha uma ferramenta para começar.</p>
         </div>
 
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
           {TOOLS.map(({ to, title, description, icon: Icon, soon }) => (
             <Link
               key={to}

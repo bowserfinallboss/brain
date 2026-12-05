@@ -12,6 +12,7 @@ import { ProjectsPage } from './pages/projects/ProjectsPage'
 import { PresentationMode } from './pages/PresentationMode'
 import { DemandasPage } from './pages/hub/DemandasPage'
 import { HubHome } from './pages/hub/HubHome'
+import { RotinaPage } from './pages/rotina/RotinaPage'
 import { Login } from './pages/Login'
 import { RequireAuth } from './auth/RequireAuth'
 
@@ -23,6 +24,7 @@ function App() {
       <Route element={<RequireAuth />}>
         <Route index element={<HubHome />} />
         <Route path="demandas" element={<DemandasPage />} />
+        <Route path="rotina" element={<RotinaPage />} />
 
         <Route path="gerenciador/apresentacao" element={<PresentationMode />} />
         <Route path="gerenciador" element={<AppLayout />}>
